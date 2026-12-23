@@ -1,0 +1,37 @@
+# Keep the production Tailwind utilities from retired components until the CSS review.
+active:scale-95 backdrop-blur-sm backdrop-blur-xl bg-[#07090c] bg-[#080d17] bg-[#090b0e]
+bg-[#0a0908]/90 bg-[#0b130e] bg-[#0c0d10] bg-[#0c0d10]/95 bg-[#0d0e11] bg-[#0d0f14]
+bg-[#0e0d0c] bg-[#0e0d0c]/70 bg-[#0e0d0c]/80 bg-[#0e1014] bg-[#0e1015] bg-[#0e111a]
+bg-[#0f0d0b] bg-[#0f1116] bg-[#12110f] bg-[#141311] bg-[#161513] bg-[#1a1816] bg-[#ede9e1]
+bg-black/30 bg-black/60 bg-black/70 bg-black/80 bg-emerald-500 bg-gradient-to-b bg-red-500/40
+bg-red-950/20 bg-white/10 bg-white/15 bg-white/20 bg-white/30 bg-white/[0.02] bg-white/[0.03]
+bg-white/[0.04] bg-white/[0.05] border-[#262421] border-[#ede9e1] border-[#ede9e1]/20
+border-collapse border-dashed border-emerald-500/20 border-red-500/20 border-white/15
+border-white/20 border-white/40 border-white/[0.06] border-white/[0.08] border-white/[0.15]
+bottom-3 bottom-4 divide-[#262421] filter fixed focus:border-[#ede9e1] font-extrabold font-mono
+font-sans from-[#091517] grid-cols-3 group-hover:bg-emerald-400 group-hover:border-[#ede9e1]
+group-hover:border-white/20 group-hover:scale-105 group-hover:scale-[1.02]
+group-hover:text-[#c97a48] group-hover:text-[#ede9e1] group-hover:text-white/80
+group-hover:text-white/90 group-hover:translate-x-1.5 group-hover:underline h-0.5 h-1 h-1.5
+h-12 h-2 h-20 h-3 h-32 h-5 h-6 h-[260px] hover:bg-[#161512] hover:bg-black hover:bg-white
+hover:bg-white/10 hover:border-[#44403b] hover:border-[#ede9e1] hover:border-[#ede9e1]/40
+hover:border-emerald-500/40 hover:border-white/20 hover:border-white/25 hover:border-white/30
+hover:text-[#ede9e1] hover:text-white inline-block items-end left-3 left-4 lg:border-b-0
+lg:border-r lg:col-span-5 lg:col-span-6 lg:col-span-7 lg:gap-16 lg:grid-cols-3 lg:grid-cols-4
+lg:text-9xl line-clamp-2 line-clamp-3 max-h-[90vh] max-w-3xl max-w-5xl max-w-[1200px]
+max-w-[200px] max-w-[280px] max-w-[60px] mb-1 mb-1.5 mb-2 mb-3 mb-6 mb-8 md:block
+md:grid-cols-6 md:h-24 md:items-baseline md:items-end md:max-w-none md:min-h-[440px] md:p-10
+md:p-12 md:p-14 md:p-6 md:p-8 md:px-12 md:space-y-32 md:space-y-36 md:text-2xl md:text-3xl
+md:text-base md:text-xl md:w-24 min-h-[220px] min-h-[340px] mt-1 mt-1.5 mt-2 mt-6 mt-8 my-4
+my-6 my-8 opacity-15 overflow-x-auto overflow-y-auto p-1.5 p-12 p-2 p-3 p-6 pb-2 pl-9
+placeholder-[#6d6962] pointer-events-auto pr-4 px-1 px-1.5 px-2.5 px-6 py-0.5 py-1 py-24
+right-3 right-4 rounded-2xl rounded-lg rounded-md rounded-t rounded-xl self-end shadow-2xl
+shadow-inner shadow-lg shadow-md shadow-sm shadow-xl sm:flex sm:grid-cols-6 sm:hidden
+sm:items-end sm:table-cell sm:w-64 space-y-1.5 space-y-10 space-y-12 space-y-20 space-y-24
+text-4xl text-[#0e0d0c] text-[#3a3733] text-[#6d6962] text-[#8e8a83] text-[#a39e94]
+text-[#c97a48] text-[#ede9e1] text-[9px] text-blue-400 text-emerald-400 text-lg text-red-300/60
+text-red-400 text-right text-white/20 text-white/30 text-white/40 text-white/50 text-white/60
+text-white/70 text-white/90 text-white/95 text-xl to-[#050c0d] top-24 top-3 top-4
+tracking-tighter truncate w-1.5 w-12 w-16 w-2 w-2/3 w-20 w-3 w-3/4 w-4/5 w-5 w-6
+whitespace-nowrap z-20 z-30
+font-display

@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Stephen Oluwasanmi’s portfolio
 
-# Run and deploy your AI Studio app
+Brand identity and pitch deck design portfolio built with React, TypeScript,
+Vite, Tailwind CSS, Lucide React and Vercel Analytics.
 
-This contains everything you need to run your app locally.
+## Local development
 
-View your app in AI Studio: https://ai.studio/apps/4c0bdd2b-87a6-4221-b91d-43f545ec15ed
+Use Node.js 22.12+ or Node.js 24 with npm. Run these commands from the project root.
 
-## Run Locally
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
 
-**Prerequisites:**  Node.js
+Open http://localhost:3000. On macOS or Linux, use `npm` in place of `npm.cmd`.
 
+| Command | Purpose |
+| --- | --- |
+| `npm.cmd run lint` | Check TypeScript without emitting files |
+| `npm.cmd run build` | Build the site in `dist/` |
+| `npm.cmd run preview` | Serve the production build locally |
+| `npm.cmd run clean` | Remove the local build output |
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Project structure
+
+- `src/main.tsx` mounts React. `src/App.tsx` handles hash routes, shared layout and analytics.
+- `src/components/` contains pages, navigation, galleries and the maintenance screen.
+  `WorkPage.tsx` defines the curated order used by case study navigation.
+- `src/data/projects.ts` holds project records. `src/data/snapshots.ts` supplies the homepage gallery.
+- `src/types/` contains shared TypeScript definitions.
+- `src/index.css` defines global styles and loads the display font from `src/assets/`.
+
+The contact form currently shows a local confirmation without sending enquiries.
