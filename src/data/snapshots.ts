@@ -1,4 +1,4 @@
-import { WorkSnapshot } from '../types';
+import type { WorkSnapshot } from '../types';
 
 export const WORK_SNAPSHOTS: WorkSnapshot[] = [
   // --- PACKAGEHOOK (Logistics Branding) ---

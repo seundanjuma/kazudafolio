@@ -1,5 +1,5 @@
-import React from 'react';
-import { Project, PitchDeckSlide } from '../types';
+import type React from 'react';
+import type { Project, PitchDeckSlide } from '../types';
 import { WORK_SNAPSHOTS } from '../data/snapshots';
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { NextProjectPreview } from './NextProjectPreview';
@@ -12,14 +12,6 @@ interface CaseStudyTemplateProps {
   onSelectProjectSlug?: (slug: string) => void;
 }
 
-/**
- * Clean, borderless image artwork renderer:
- * - Pure artwork only
- * - No captions beneath
- * - No project titles, labels, or tags
- * - No hover text overlays or scrims
- * - No decorative borders or outer card containers
- */
 const ImageArtwork: React.FC<{
   url: string;
   aspectRatio?: string;
@@ -37,12 +29,6 @@ const ImageArtwork: React.FC<{
   );
 };
 
-/**
- * Pure pitch deck slide artwork renderer:
- * - Sized cleanly in 16:9 widescreen
- * - Renders slide headline, key metrics, and data graphics cleanly
- * - Zero explanatory UI, toolbars, or captions around it
- */
 const SlideArtwork: React.FC<{
   slide: PitchDeckSlide;
   projectTitle: string;
@@ -56,13 +42,11 @@ const SlideArtwork: React.FC<{
         color: slide.textColor || '#FFFFFF',
       }}
     >
-      {/* Slide Top Indicator */}
       <div className="flex justify-between items-center opacity-60 text-[10px] sm:text-[11px] font-['Inter'] tracking-widest uppercase">
         <span className="font-semibold">{slide.slideType || 'Presentation Slide'}</span>
         <span className="tabular-nums">0{slide.slideNumber}</span>
       </div>
 
-      {/* Slide Center: Prominent Headline & Metrics */}
       <div className="space-y-3 sm:space-y-4 my-auto">
         <h3 className="font-['Formula_Condensed','Barlow_Condensed',sans-serif] text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-tight leading-[0.92] max-w-2xl">
           {slide.headline}
@@ -94,7 +78,6 @@ const SlideArtwork: React.FC<{
         ) : null}
       </div>
 
-      {/* Slide Bottom Bar */}
       <div className="flex justify-between items-center text-[10px] font-['Inter'] opacity-40 uppercase tracking-wider pt-2 border-t border-white/10">
         <span>{projectTitle}</span>
         <span>16:9 Presentation</span>
@@ -115,12 +98,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
     (s) => s.projectId === project.id || s.projectSlug === project.slug
   );
 
-  /**
-   * Continuous, art-directed visual gallery renderer.
-   * Tight gutters matching the homepage work wall: gap-2 sm:gap-2.5 md:gap-3
-   * Varied image sizes and proportions tailored to the project.
-   * No captions, no labels, no hover text, no decorative card wrappers.
-   */
   const renderArtworkGallery = () => {
     const slug = project.slug || project.id;
     const slides = project.slides || [];
@@ -129,13 +106,11 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
     if (slug === 'packagehook') {
       return (
         <div className="w-full space-y-2 sm:space-y-2.5 md:space-y-3">
-          {/* Panoramic Brand Hero */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9] md:aspect-[21/9]"
           />
 
-          {/* 2-Column Pairing: Packaging + Courier Interface */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1200&q=80"
@@ -147,7 +122,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* 3-Column Dense Row: Livery + Label Matrix + Monogram in Context */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=80"
@@ -163,7 +137,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* Full-Width Panoramic Motion & Transit Livery */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9]"
@@ -176,13 +149,11 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
     if (slug === 'repay') {
       return (
         <div className="w-full space-y-2 sm:space-y-2.5 md:space-y-3">
-          {/* Panoramic Hero: Matte Obsidian Card */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9] md:aspect-[21/9]"
           />
 
-          {/* 2-Column Pairing: Spline Mathematical Grid + Settlement Dashboard */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80"
@@ -194,7 +165,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* 2-Column Pairing: Chromatic Dark Mode Tokens + Editorial Specimen */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80"
@@ -206,7 +176,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* Full-Width Seamless Terminal Interaction */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1556742049-0a67e5572240?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9]"
@@ -219,13 +188,11 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
     if (slug === 'african-export-club') {
       return (
         <div className="w-full space-y-2 sm:space-y-2.5 md:space-y-3">
-          {/* Panoramic Hero: Continental Guild Crest & Seal */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9] md:aspect-[21/9]"
           />
 
-          {/* 2-Column Pairing: Monograph + Anti-Counterfeit Certificate */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80"
@@ -237,7 +204,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* 2-Column Pairing: Commerce Typography + Maritime Export Logistics */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1516962215378-7fa2e137ae93?auto=format&fit=crop&w=1200&q=80"
@@ -249,7 +215,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* Full-Width Institutional Parchment & Seal */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9]"
@@ -262,13 +227,11 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
     if (slug === 'the-yard-fitness') {
       return (
         <div className="w-full space-y-2 sm:space-y-2.5 md:space-y-3">
-          {/* Panoramic Hero: Raw Industrial Steel Stencil Signage */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9] md:aspect-[21/9]"
           />
 
-          {/* 3-Column Dense Row: Apparel Tag + Concrete Wayfinding + Laser Pass */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=1000&q=80"
@@ -284,13 +247,11 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* Full-Width Atmospheric Facility Space */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9]"
           />
 
-          {/* 2-Column Pairing: Heavy Resistance Conditioning Graphics */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1200&q=80"
@@ -309,13 +270,11 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
     if (slug === 'nexa-health') {
       return (
         <div className="w-full space-y-2 sm:space-y-2.5 md:space-y-3">
-          {/* Panoramic Hero: Autonomous Emergency Diagnostic Infrastructure */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9] md:aspect-[21/9]"
           />
 
-          {/* 2-Column Pairing: Slide 1 (Cover) + Slide 2 (The Bottleneck) */}
           {slides.length >= 2 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
               <SlideArtwork slide={slides[0]} projectTitle={project.title} />
@@ -323,7 +282,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             </div>
           )}
 
-          {/* 2-Column Pairing: Clinical Trials Radiology Scanner + Slide 3 (The Breakthrough) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1200&q=80"
@@ -334,7 +292,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             )}
           </div>
 
-          {/* 2-Column Pairing: Slide 4 (Market Sizing) + Emergency TAM Hospital Data Model */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             {slides.length >= 4 && (
               <SlideArtwork slide={slides[3]} projectTitle={project.title} />
@@ -345,7 +302,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* 2-Column Pairing: Slide 5 (Unit Economics) + Slide 6 (Commercial Traction) */}
           {slides.length >= 6 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
               <SlideArtwork slide={slides[4]} projectTitle={project.title} />
@@ -353,7 +309,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             </div>
           )}
 
-          {/* Full-Width Telemetry & Enterprise Hospital Deployment */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9]"
@@ -366,13 +321,11 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
     if (slug === 'orbit-fleet') {
       return (
         <div className="w-full space-y-2 sm:space-y-2.5 md:space-y-3">
-          {/* Panoramic Hero: Autonomous Freight Fleet in Transit */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9] md:aspect-[21/9]"
           />
 
-          {/* 2-Column Pairing: Slide 1 (Seed Cover) + Slide 2 (The Operating Crisis) */}
           {slides.length >= 2 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
               <SlideArtwork slide={slides[0]} projectTitle={project.title} />
@@ -380,7 +333,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             </div>
           )}
 
-          {/* 2-Column Pairing: Sensor Telemetry Hardware + Slide 3 (Frictionless OBD-II Solution) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1200&q=80"
@@ -391,7 +343,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             )}
           </div>
 
-          {/* 2-Column Pairing: Slide 4 (Commercial Traction) + Predictive Fleet Radar */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             {slides.length >= 4 && (
               <SlideArtwork slide={slides[3]} projectTitle={project.title} />
@@ -402,7 +353,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* Full-Width Heavy Commercial Freight Corridor */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9]"
@@ -415,13 +365,11 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
     if (slug === 'kora-carbon') {
       return (
         <div className="w-full space-y-2 sm:space-y-2.5 md:space-y-3">
-          {/* Panoramic Hero: Geochemical Soil Spectroscopy Verification */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9] md:aspect-[21/9]"
           />
 
-          {/* 2-Column Pairing: Institutional Slide Spread + Satellite Optical Monitoring */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <SlideArtwork
               slide={{
@@ -444,7 +392,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* 2-Column Pairing: Carbon Market MRV Model + Geospatial Sensor Telemetry */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
@@ -456,7 +403,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* Full-Width Agricultural Field Sequestration Trial Site */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9]"
@@ -469,13 +415,11 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
     if (slug === 'vesper-retail') {
       return (
         <div className="w-full space-y-2 sm:space-y-2.5 md:space-y-3">
-          {/* Panoramic Hero: Flagship Retail Space */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9] md:aspect-[21/9]"
           />
 
-          {/* 2-Column Pairing: Debossed Packaging Suite + Series B Deck Spread */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1200&q=80"
@@ -498,7 +442,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* 2-Column Pairing: Flagship Boutique Architecture + Typography Specimen */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             <ImageArtwork
               url="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
@@ -510,7 +453,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
             />
           </div>
 
-          {/* Full-Width Luxury Fragrance Glass Architecture */}
           <ImageArtwork
             url="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=2000&q=80"
             aspectRatio="aspect-[16/9]"
@@ -519,7 +461,7 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
       );
     }
 
-    // Dynamic Fallback for any other projects (Ligada, Cota, Cipher, Catalyst Bio, etc.)
+    // Use the shared gallery for projects without a custom layout.
     const urls: string[] = [];
     projectSnapshots.forEach((s) => {
       if (s.customUrl && !urls.includes(s.customUrl)) urls.push(s.customUrl);
@@ -534,10 +476,8 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
 
     return (
       <div className="w-full space-y-2 sm:space-y-2.5 md:space-y-3">
-        {/* Full-width hero */}
         <ImageArtwork url={urls[0]} aspectRatio="aspect-[16/9] md:aspect-[21/9]" />
 
-        {/* 2-column or 3-column remaining images */}
         {urls.length > 1 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             {urls.slice(1, 3).map((url, i) => (
@@ -554,7 +494,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
           </div>
         )}
 
-        {/* Supporting pitch deck slides if available */}
         {slides.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 md:gap-3">
             {slides.slice(0, 2).map((slide, i) => (
@@ -568,7 +507,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
 
   return (
     <article className="w-full px-3 sm:px-4 md:px-5 pt-3 md:pt-6 pb-12 sm:pb-16 space-y-8 sm:space-y-12">
-      {/* 1. Case Study Navigation Breadcrumb */}
       <div className="flex items-center justify-between font-['Inter'] text-xs text-[rgba(10,10,10,0.5)] border-b border-[rgba(10,10,10,0.08)] pb-4">
         <button
           onClick={onBackToWork}
@@ -601,7 +539,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
         </div>
       </div>
 
-      {/* 2. Main Project Title & Metadata Specification Ledger */}
       <section className="space-y-6 sm:space-y-8">
         <div className="space-y-3">
           <div className="font-['Inter'] text-xs font-semibold uppercase tracking-widest text-[rgba(10,10,10,0.5)]">
@@ -612,7 +549,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
           </h1>
         </div>
 
-        {/* 4-Column Metadata Ledger (Spec Sheet) */}
         <div className="grid grid-cols-2 md:grid-cols-4 border-y border-[rgba(10,10,10,0.08)] divide-y md:divide-y-0 md:divide-x divide-[rgba(10,10,10,0.08)] font-['Inter'] text-xs">
           <div className="p-4 sm:p-5 space-y-1">
             <span className="text-[10px] uppercase font-semibold text-[rgba(10,10,10,0.45)] tracking-wider block">CLIENT</span>
@@ -633,7 +569,6 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
         </div>
       </section>
 
-      {/* 3. Strategic Narrative & Context: Compact Objective and Scope Mini-Section & Project Introduction */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start py-8 border-y border-[rgba(10,10,10,0.08)]">
         <div className="lg:col-span-4 font-['Inter'] text-xs text-[rgba(10,10,10,0.6)] space-y-4">
           <div className="font-semibold uppercase text-[#0a0a0a] tracking-wider text-[11px]">
@@ -656,12 +591,10 @@ export const CaseStudyTemplate: React.FC<CaseStudyTemplateProps> = ({
         </div>
       </section>
 
-      {/* 4. Dense Artwork Gallery: Visual work begins immediately after Objective & Scope */}
       <section className="w-full">
         {renderArtworkGallery()}
       </section>
 
-      {/* 5. Visual Next Project Preview (Dynamic Work page order) */}
       <NextProjectPreview
         currentProjectSlug={project.slug || project.id}
         onSelectProjectSlug={(slug) => {

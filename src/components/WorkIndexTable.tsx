@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Project, ProjectCategory } from '../types';
+import type React from 'react';
+import { useState } from 'react';
+import type { Project, ProjectCategory } from '../types';
 import { AssetRenderer } from './AssetRenderer';
 import { ArrowUpRight, Search } from 'lucide-react';
 
@@ -32,7 +33,6 @@ export const WorkIndexTable: React.FC<WorkIndexTableProps> = ({
 
   return (
     <div className="space-y-12">
-      {/* Header & Filter Controls */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#262421]">
         <div className="space-y-2">
           <div className="font-mono text-xs text-[#c97a48] uppercase tracking-widest flex items-center gap-2">
@@ -45,7 +45,6 @@ export const WorkIndexTable: React.FC<WorkIndexTableProps> = ({
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 font-mono text-xs">
-          {/* Search bar */}
           <div className="relative">
             <Search className="w-3.5 h-3.5 text-[#6d6962] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -57,7 +56,6 @@ export const WorkIndexTable: React.FC<WorkIndexTableProps> = ({
             />
           </div>
 
-          {/* Filter tabs */}
           <div className="flex items-center gap-1 border border-[#262421] p-1 bg-[#12110f]">
             <button
               onClick={() => setFilter('all')}
@@ -93,9 +91,7 @@ export const WorkIndexTable: React.FC<WorkIndexTableProps> = ({
         </div>
       </div>
 
-      {/* Main Table & Floating Preview Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Table List (8 cols on desktop) */}
         <div className="lg:col-span-8 overflow-x-auto border-t border-[#262421]">
           <table className="w-full text-left border-collapse font-mono text-xs">
             <thead>
@@ -151,7 +147,6 @@ export const WorkIndexTable: React.FC<WorkIndexTableProps> = ({
           )}
         </div>
 
-        {/* Dynamic Project Live Preview Card (4 cols on desktop) */}
         <div className="hidden lg:block lg:col-span-4 sticky top-24 p-6 border border-[#262421] bg-[#12110f] space-y-5 font-mono text-xs">
           <div className="flex items-center justify-between text-[10px] text-[#6d6962] border-b border-[#262421] pb-2">
             <span>ARTIFACT INSPECTION</span>

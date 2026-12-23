@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
-import { Project, VisualAsset } from '../types';
+import type { Project, VisualAsset } from '../types';
 import { PitchDeckViewer } from './PitchDeckViewer';
 import { BrandSystemViewer } from './BrandSystemViewer';
-import { X, ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { X, ArrowLeft, ArrowRight } from 'lucide-react';
 
 interface ProjectDetailModalProps {
   project: Project | null;
@@ -36,7 +36,6 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-xl animate-fade-in flex flex-col justify-between">
-      {/* Top Modal Bar */}
       <div className="sticky top-0 z-30 bg-[#0c0d10]/95 backdrop-blur-md border-b border-white/10 px-6 md:px-12 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
@@ -80,9 +79,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         </div>
       </div>
 
-      {/* Main Content Body */}
       <div className="max-w-[1200px] w-full mx-auto px-6 md:px-12 py-12 space-y-16 flex-1">
-        {/* Project Header Context */}
         <section className="space-y-6">
           <div className="flex flex-wrap items-center gap-3 text-xs text-white/60">
             <span className="font-mono text-white/80">{project.discipline}</span>
@@ -106,7 +103,6 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             {project.briefSummary}
           </p>
 
-          {/* Deliverables unboxed tags with subtle separators */}
           <div className="pt-2 flex flex-wrap items-center gap-y-2 gap-x-4 text-xs font-mono text-white/50">
             <span className="text-white/40 uppercase">Deliverables:</span>
             {project.deliverables.map((item, index) => (
@@ -118,7 +114,6 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           </div>
         </section>
 
-        {/* Dynamic Presentation Component */}
         <section className="pt-4">
           {project.category === 'pitch-deck' ? (
             <PitchDeckViewer project={project} />
@@ -130,7 +125,6 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           )}
         </section>
 
-        {/* Narrative Strategy note if present */}
         {project.narrativeStrategy && (
           <section className="p-8 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-3">
             <span className="text-xs font-mono uppercase tracking-wider text-white/40 block">
@@ -143,7 +137,6 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         )}
       </div>
 
-      {/* Footer Navigation Bar */}
       <div className="border-t border-white/10 bg-[#0c0d10] px-6 md:px-12 py-6">
         <div className="max-w-[1200px] mx-auto flex items-center justify-between">
           <button

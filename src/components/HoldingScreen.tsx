@@ -1,15 +1,9 @@
-import React from 'react';
+import type React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
-/**
- * Toggle site-wide maintenance mode.
- * Set `MAINTENANCE_MODE = false` to disable the holding screen and restore the full website.
- */
-export const MAINTENANCE_MODE = true;
+// Set to true to show the holding screen site-wide.
+export const MAINTENANCE_MODE = false;
 
-/**
- * URL for the previous PDF portfolio.
- */
 export const PREVIOUS_PORTFOLIO_PDF_URL = 'https://bit.ly/kazudafolio';
 
 export const HoldingScreen: React.FC = () => {

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import { Copy, Check, ChevronDown } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
@@ -28,7 +29,6 @@ export const ContactPage: React.FC = () => {
 
   return (
     <article className="w-full px-3 sm:px-4 md:px-5 py-6 sm:py-8 md:py-10 space-y-0 font-['Inter']">
-      {/* Contact Header */}
       <section className="space-y-4 pb-8 sm:pb-10 border-b border-[rgba(10,10,10,0.08)]">
         <div className="text-xs uppercase tracking-widest font-semibold text-[rgba(10,10,10,0.5)]">
           Inquiries & Commissions
@@ -43,12 +43,9 @@ export const ContactPage: React.FC = () => {
         </p>
       </section>
 
-      {/* Structural Editorial Grid with Horizontal and Vertical Dividers */}
       <section className="border-b border-[rgba(10,10,10,0.08)]">
         <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-          {/* Direct Channels (5 cols on desktop, full width on mobile) */}
           <div className="md:col-span-5 md:border-r border-b md:border-b-0 border-[rgba(10,10,10,0.08)] md:pr-8 lg:pr-10 py-8 sm:py-10 space-y-8 sm:space-y-10 text-xs">
-            {/* Direct Email Subsection */}
             <div className="space-y-3 pb-8 sm:pb-10 border-b border-[rgba(10,10,10,0.08)]">
               <span className="text-[10px] uppercase font-semibold text-[rgba(10,10,10,0.45)] tracking-wider block">
                 DIRECT EMAIL
@@ -73,7 +70,6 @@ export const ContactPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Timezone & Availability (Sub-columns with vertical divider) */}
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[rgba(10,10,10,0.08)] -mx-1 sm:mx-0">
                 <div className="sm:pr-4 pb-4 sm:pb-0 space-y-1">
@@ -96,7 +92,6 @@ export const ContactPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Inquiry Form (7 cols on desktop, full width on mobile) */}
           <div className="md:col-span-7 md:pl-8 lg:pl-10 py-8 sm:py-10 text-xs">
             {submitted ? (
               <div className="py-16 text-center space-y-4">

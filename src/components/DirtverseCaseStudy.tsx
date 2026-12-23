@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { Project, VisualAsset } from '../types';
+import type React from 'react';
+import { useState } from 'react';
+import type { Project } from '../types';
 import { AssetRenderer } from './AssetRenderer';
-import { ArrowLeft, ArrowUpRight, Copy, Check, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { NextProjectPreview } from './NextProjectPreview';
 
 interface DirtverseCaseStudyProps {
@@ -33,9 +34,7 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
 
   return (
     <article className="space-y-20 md:space-y-32">
-      {/* 1. ARCHIVAL CASE HEADER (Strict Dirtverse / WldCntry layout) */}
       <section className="space-y-10">
-        {/* Navigation Breadcrumb / Archive Tag */}
         <div className="flex items-center justify-between font-mono text-xs text-[#8e8a83] border-b border-[#262421] pb-4">
           <div className="flex items-center gap-3">
             {onBackToArchive && (
@@ -72,7 +71,6 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
           </div>
         </div>
 
-        {/* Massive Architectural Project Title */}
         <div className="space-y-4">
           <div className="font-mono text-xs text-[#c97a48] uppercase tracking-widest flex items-center gap-2">
             <span>+</span>
@@ -86,7 +84,6 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
           </h1>
         </div>
 
-        {/* Archival Ledger Grid (Bordered table with crosshair corners) */}
         <div className="grid grid-cols-2 md:grid-cols-4 border-y border-[#262421] divide-y md:divide-y-0 md:divide-x divide-[#262421] font-mono text-xs">
           <div className="p-4 md:p-6 space-y-1">
             <span className="text-[#6d6962] uppercase block text-[10px] tracking-wider">CLIENT</span>
@@ -107,10 +104,8 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
         </div>
       </section>
 
-      {/* 2. CINEMATIC HERO MEDIA (Full-Bleed Archival Frame) */}
       <section className="space-y-3">
         <div className="relative border border-[#262421] bg-[#141311] overflow-hidden">
-          {/* Film Crosshairs */}
           <div className="absolute top-3 left-3 z-10 font-mono text-[10px] text-[#8e8a83] bg-[#0e0d0c]/80 backdrop-blur-md px-2 py-0.5 border border-[#262421]">
             FIG. 01 / ARTIFACT EMBLEM
           </div>
@@ -131,7 +126,6 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
         </div>
       </section>
 
-      {/* 3. NARRATIVE PROSE & CONCEPT (Large Editorial Lead like WldCntry) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start py-8 border-y border-[#262421]">
         <div className="lg:col-span-4 font-mono text-xs text-[#8e8a83] space-y-4">
           <div className="text-[#c97a48] uppercase tracking-wider">01 // THE MANDATE</div>
@@ -162,9 +156,6 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
         </div>
       </section>
 
-      {/* 4. DISCIPLINE SPECIFIC PRESENTATION */}
-
-      {/* If Pitch Deck: Archival Slide Sequence Studio */}
       {project.category === 'pitch-deck' && slides.length > 0 && (
         <section className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#262421] pb-4 font-mono text-xs">
@@ -193,7 +184,6 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
             </div>
           </div>
 
-          {/* Active 16:9 Slide Display */}
           {activeSlide && (
             <div className="border border-[#262421] bg-[#12110f] p-6 md:p-12 space-y-8">
               <div className="flex justify-between items-start font-mono text-xs text-[#8e8a83] border-b border-[#262421] pb-4">
@@ -212,7 +202,6 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
                 </p>
               </div>
 
-              {/* Data / Diagram module */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-[#262421]">
                 {activeSlide.bulletPoints?.map((bp, i) => (
                   <div key={i} className="p-4 border border-[#262421] bg-[#161513] space-y-2">
@@ -224,7 +213,6 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
             </div>
           )}
 
-          {/* Thumbnail Rail */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 font-mono text-[11px]">
             {slides.map((s, idx) => (
               <button
@@ -244,7 +232,6 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
         </section>
       )}
 
-      {/* 5. TACTILE MEDIA ASSETS (Asymmetric Juxtaposition) */}
       {project.assets.length > 1 && (
         <section className="space-y-12">
           <div className="flex items-center justify-between border-b border-[#262421] pb-3 font-mono text-xs text-[#8e8a83]">
@@ -253,7 +240,7 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-            {project.assets.slice(1).map((asset, i) => (
+            {project.assets.slice(1).map((asset) => (
               <div key={asset.id} className="space-y-3">
                 <div className="border border-[#262421] bg-[#141311] overflow-hidden">
                   <AssetRenderer
@@ -272,14 +259,12 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
         </section>
       )}
 
-      {/* 6. COLOR LEDGER & TYPOGRAPHY SPECIMEN */}
       <section className="space-y-8 pt-8 border-t border-[#262421]">
         <div className="font-mono text-xs text-[#8e8a83] uppercase tracking-wider flex justify-between">
           <span>03 // FORM & CHROMATIC ARCHITECTURE</span>
           <span>DESIGN TOKENS</span>
         </div>
 
-        {/* Color Palette Chips */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
           {[
             { label: 'PRIMARY CORE', hex: project.colorTheme.primary },
@@ -309,7 +294,6 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
           ))}
         </div>
 
-        {/* Typographic Specimen */}
         {project.typographySpecimen && (
           <div className="p-8 border border-[#262421] bg-[#12110f] space-y-6">
             <div className="flex justify-between font-mono text-xs text-[#8e8a83] border-b border-[#262421] pb-3">
@@ -327,7 +311,6 @@ export const DirtverseCaseStudy: React.FC<DirtverseCaseStudyProps> = ({
         )}
       </section>
 
-      {/* 7. Visual Next Project Preview (Work page order) */}
       <NextProjectPreview
         currentProjectSlug={project.slug || project.id}
         onSelectProjectSlug={(slug) => {

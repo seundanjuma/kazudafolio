@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { Project, VisualAsset } from '../types';
-import { X, Copy, Check, Upload, Image as ImageIcon, Sliders, Layers } from 'lucide-react';
+import type React from 'react';
+import { useState } from 'react';
+import type { Project, VisualAsset } from '../types';
+import { X, Copy, Check, Upload, Sliders } from 'lucide-react';
 
 interface AssetInspectorModalProps {
   isOpen: boolean;
@@ -39,7 +40,6 @@ export const AssetInspectorModal: React.FC<AssetInspectorModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-[#0a0908]/90 backdrop-blur-md flex items-center justify-center p-4 md:p-8">
       <div className="w-full max-w-4xl bg-[#12110f] border border-[#262421] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
-        {/* Modal Header */}
         <div className="p-6 border-b border-[#262421] flex items-center justify-between bg-[#161513]">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#c97a48]">
@@ -58,13 +58,11 @@ export const AssetInspectorModal: React.FC<AssetInspectorModalProps> = ({
           </button>
         </div>
 
-        {/* Modal Body */}
         <div className="p-6 overflow-y-auto space-y-6 flex-1 font-mono text-xs">
           <p className="text-[#8e8a83] leading-relaxed">
             Every project uses clearly identified image slots with predefined aspect ratios and suggested dimensions. You can temporarily drop image files here to preview them live, or copy the asset path configuration.
           </p>
 
-          {/* Project Selector dropdown */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#161513] border border-[#262421]">
             <label className="text-[10px] text-[#6d6962] uppercase font-bold">SELECT PROJECT ARCHIVE:</label>
             <select
@@ -80,7 +78,6 @@ export const AssetInspectorModal: React.FC<AssetInspectorModalProps> = ({
             </select>
           </div>
 
-          {/* Slot Cards List */}
           <div className="space-y-4">
             <span className="text-[10px] text-[#6d6962] uppercase tracking-wider block">
               ASSET SLOTS FOR {currentProject.title.toUpperCase()} ({currentProject.assets.length} SLOTS)
@@ -143,7 +140,6 @@ export const AssetInspectorModal: React.FC<AssetInspectorModalProps> = ({
           </div>
         </div>
 
-        {/* Modal Footer */}
         <div className="p-4 border-t border-[#262421] bg-[#161513] flex items-center justify-between text-[11px] font-mono text-[#6d6962]">
           <span>DIRT ARCHIVE SPECIFICATION ARCHITECTURE</span>
           <button

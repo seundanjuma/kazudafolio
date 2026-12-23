@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { WorkSnapshot } from '../types';
+import type React from 'react';
+import { useState, useEffect, useRef } from 'react';
+import type { WorkSnapshot } from '../types';
 import { ArrowUpRight } from 'lucide-react';
 
 interface AnimatedWorkWallProps {
@@ -20,13 +21,12 @@ export const AnimatedWorkWall: React.FC<AnimatedWorkWallProps> = ({
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
-          // Seamlessly extend the page downward
           setBatchCount((prev) => prev + 1);
         }
       },
       {
         root: null, // Viewport
-        rootMargin: '1000px 0px 400px 0px', // Pre-fetch next batch 1000px before reaching the end
+        rootMargin: '1000px 0px 400px 0px', // Load the next batch when the sentinel is within 400px below the viewport.
         threshold: 0
       }
     );
@@ -42,7 +42,7 @@ export const AnimatedWorkWall: React.FC<AnimatedWorkWallProps> = ({
     };
   }, []);
 
-  // Distribute snapshots evenly into 3 columns on desktop, 2 on mobile
+  // Snapshots stay in three columns. The third is hidden below md.
   const col1Items: { snap: WorkSnapshot; key: string }[] = [];
   const col2Items: { snap: WorkSnapshot; key: string }[] = [];
   const col3Items: { snap: WorkSnapshot; key: string }[] = [];
@@ -57,7 +57,6 @@ export const AnimatedWorkWall: React.FC<AnimatedWorkWallProps> = ({
     });
   }
 
-  // Helper to render an individual snapshot card
   const renderCard = (snap: WorkSnapshot, key: string) => {
     let heightClass = 'h-[320px] sm:h-[360px] md:h-[400px]'; // standard
     if (snap.cardSpan === 'tall') heightClass = 'h-[420px] sm:h-[480px] md:h-[540px]';
@@ -79,7 +78,6 @@ export const AnimatedWorkWall: React.FC<AnimatedWorkWallProps> = ({
           }
         }}
       >
-        {/* Full-bleed visual imagery - only image visible in default state */}
         {snap.customUrl ? (
           <img
             src={snap.customUrl}
@@ -94,15 +92,11 @@ export const AnimatedWorkWall: React.FC<AnimatedWorkWallProps> = ({
           />
         )}
 
-        {/* Hover State: Reveal existing project text in pure white with subtle scrim */}
-        {/* No text background, no coloured highlights, no pills, no rectangles behind text */}
         <div className="absolute inset-0 z-10 bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 ease-out p-3.5 sm:p-4.5 md:p-5 flex flex-col justify-between pointer-events-none">
-          {/* Subtle top-right arrow in pure white */}
           <div className="flex justify-end">
             <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 text-white opacity-90" />
           </div>
 
-          {/* Bottom project text in pure white */}
           <div className="space-y-1">
             <h3 className="font-['Formula_Condensed','Barlow_Condensed',sans-serif] text-2xl sm:text-3xl md:text-[2rem] font-bold uppercase tracking-tight text-white leading-none">
               {snap.projectTitle}
@@ -124,30 +118,20 @@ export const AnimatedWorkWall: React.FC<AnimatedWorkWallProps> = ({
       className="w-full relative"
       aria-label="Infinite Document-Flow Work Gallery"
     >
-      {/* 
-        Dense, editorial 3-column layout (2 on mobile):
-        - Dramatically reduced gutters (gap-2 sm:gap-2.5 md:gap-3)
-        - Extends close to viewport edges with small consistent perimeter
-        - No borders, no outlines, pure images in default state
-      */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-2.5 md:gap-3 w-full">
-        {/* Column 1 */}
         <div className="flex flex-col gap-2 sm:gap-2.5 md:gap-3">
           {col1Items.map(({ snap, key }) => renderCard(snap, key))}
         </div>
 
-        {/* Column 2 */}
         <div className="flex flex-col gap-2 sm:gap-2.5 md:gap-3">
           {col2Items.map(({ snap, key }) => renderCard(snap, key))}
         </div>
 
-        {/* Column 3 (Desktop) */}
         <div className="hidden md:flex flex-col gap-2 sm:gap-2.5 md:gap-3">
           {col3Items.map(({ snap, key }) => renderCard(snap, key))}
         </div>
       </div>
 
-      {/* Sentinel element to trigger seamless page extension before bottom is reached */}
       <div ref={sentinelRef} className="h-16 w-full pointer-events-none" aria-hidden="true" />
     </div>
   );

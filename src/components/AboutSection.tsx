@@ -1,5 +1,4 @@
-import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import type React from 'react';
 
 interface AboutSectionProps {
   onOpenContact: () => void;
@@ -8,7 +7,6 @@ interface AboutSectionProps {
 export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => {
   return (
     <article className="space-y-16 md:space-y-24 max-w-5xl mx-auto py-6">
-      {/* Editorial Profile Header */}
       <section className="space-y-6 border-b border-[#262421] pb-12">
         <div className="font-mono text-xs text-[#c97a48] uppercase tracking-widest flex items-center gap-2">
           <span>+</span>
@@ -41,7 +39,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
         </div>
       </section>
 
-      {/* Main Philosophy & Manifesto */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div className="md:col-span-4 font-mono text-xs text-[#8e8a83] space-y-4">
           <div className="text-[#ede9e1] uppercase font-bold">THE ETHOS</div>
@@ -60,7 +57,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
         </div>
       </section>
 
-      {/* Disciplines Ledger */}
       <section className="border-t border-[#262421] pt-12 space-y-8">
         <div className="font-mono text-xs text-[#8e8a83] uppercase tracking-wider">
           CORE DISCIPLINES & SCOPE
@@ -101,7 +97,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
         </div>
       </section>
 
-      {/* Direct Collaboration Callout */}
       <section className="p-8 md:p-12 border border-[#262421] bg-[#141311] flex flex-col md:flex-row md:items-center justify-between gap-6 font-mono text-xs">
         <div className="space-y-1">
           <div className="text-[#c97a48] uppercase">ENGAGEMENT</div>

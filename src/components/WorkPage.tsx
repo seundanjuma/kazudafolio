@@ -1,5 +1,5 @@
-import React from 'react';
-import { Project } from '../types';
+import type React from 'react';
+import type { Project } from '../types';
 
 export interface WorkProjectItem {
   id: string;
@@ -11,10 +11,7 @@ export interface WorkProjectItem {
   imageUrl: string;
 }
 
-/**
- * Modular data structure for exactly 8 featured projects on the Work page.
- * Easy to edit, reorder, or replace.
- */
+// This order also determines the next and previous case studies.
 export const WORK_PROJECTS: WorkProjectItem[] = [
   {
     id: 'packagehook',
@@ -100,7 +97,6 @@ export const WorkPage: React.FC<WorkPageProps> = ({
 }) => {
   return (
     <div className="w-full px-3 sm:px-4 md:px-5 pt-3 md:pt-6 pb-12 sm:pb-16 space-y-8 sm:space-y-12">
-      {/* Clean Minimalist Editorial Title Section */}
       <section className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pb-6 sm:pb-8 border-b border-[rgba(10,10,10,0.08)]">
         <div className="space-y-1">
           <div className="font-['Inter'] text-xs uppercase tracking-widest font-semibold text-[rgba(10,10,10,0.5)]">
@@ -116,8 +112,6 @@ export const WorkPage: React.FC<WorkPageProps> = ({
         </div>
       </section>
 
-      {/* Two-Column Editorial Grid on Desktop, Single Column on Mobile */}
-      {/* Exactly 8 projects in total, matching homepage outer margins (px-3 sm:px-4 md:px-5) */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-x-4 sm:gap-x-6 md:gap-x-8 lg:gap-x-10 gap-y-10 sm:gap-y-14 md:gap-y-16">
         {WORK_PROJECTS.map((item) => (
           <article
@@ -134,7 +128,6 @@ export const WorkPage: React.FC<WorkPageProps> = ({
               }
             }}
           >
-            {/* Large Image-Led Project Space (No text overlays, no decorative borders, no card backgrounds) */}
             <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#e4e4df]">
               <img
                 src={item.imageUrl}
@@ -144,7 +137,6 @@ export const WorkPage: React.FC<WorkPageProps> = ({
               />
             </div>
 
-            {/* Simple Minimal Caption Directly Beneath Each Image */}
             <div className="mt-3 sm:mt-3.5 flex items-baseline justify-between gap-4 font-['Inter']">
               <h2 className="font-['Formula_Condensed','Barlow_Condensed',sans-serif] text-2xl sm:text-3xl md:text-[2rem] font-bold uppercase tracking-tight text-[#0a0a0a] leading-none group-hover:opacity-70 transition-opacity">
                 {item.title}

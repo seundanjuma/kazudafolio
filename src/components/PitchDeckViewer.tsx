@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { Project, PitchDeckSlide } from '../types';
-import { ChevronLeft, ChevronRight, Maximize2, Minimize2, BarChart3, ShieldCheck, TrendingUp, Compass, Layers } from 'lucide-react';
+import type React from 'react';
+import { useState, useEffect } from 'react';
+import type { Project, PitchDeckSlide } from '../types';
+import { ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react';
 
 interface PitchDeckViewerProps {
   project: Project;
@@ -120,7 +121,6 @@ export const PitchDeckViewer: React.FC<PitchDeckViewerProps> = ({ project }) => 
               </h3>
             </div>
 
-            {/* Architecture Pipeline Flow */}
             <div className="my-6 grid grid-cols-3 gap-3 items-center">
               <div className="p-4 rounded-lg bg-white/[0.04] border border-white/10 text-center">
                 <div className="text-[10px] font-mono text-white/50 mb-1">INPUT</div>
@@ -165,7 +165,6 @@ export const PitchDeckViewer: React.FC<PitchDeckViewerProps> = ({ project }) => 
               </h3>
             </div>
 
-            {/* Market Sizing Diagram */}
             <div className="my-6 space-y-3">
               <div className="p-4 rounded-lg bg-white/[0.02] border border-white/[0.08] flex items-center justify-between">
                 <div>
@@ -218,7 +217,6 @@ export const PitchDeckViewer: React.FC<PitchDeckViewerProps> = ({ project }) => 
               </h3>
             </div>
 
-            {/* Interactive Bar Chart Representation */}
             <div className="my-6 p-6 rounded-lg bg-black/40 border border-white/10">
               <div className="flex justify-between items-end h-32 gap-4 pt-4 border-b border-white/10 pb-2">
                 {[
@@ -259,7 +257,6 @@ export const PitchDeckViewer: React.FC<PitchDeckViewerProps> = ({ project }) => 
 
   return (
     <div className={`space-y-6 ${isFullscreen ? 'fixed inset-0 z-50 bg-[#07090c] p-6 flex flex-col justify-between overflow-y-auto' : ''}`}>
-      {/* Deck Header & Mode Switcher */}
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
         <div>
           <span className="text-xs font-mono text-white/50 tracking-wider uppercase block">
@@ -284,14 +281,11 @@ export const PitchDeckViewer: React.FC<PitchDeckViewerProps> = ({ project }) => 
         </div>
       </div>
 
-      {/* Main 16:9 Slide Stage */}
       <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-white/15 shadow-2xl bg-[#090b0e]">
-        {/* Slide Canvas */}
         <div className="w-full h-full relative">
           {renderSlideGraphic(activeSlide)}
         </div>
 
-        {/* Floating Slide Navigation Controls */}
         <div className="absolute bottom-4 right-4 flex items-center gap-2 z-20">
           <button
             onClick={() => setCurrentSlideIndex((prev) => (prev - 1 + slides.length) % slides.length)}
@@ -309,7 +303,6 @@ export const PitchDeckViewer: React.FC<PitchDeckViewerProps> = ({ project }) => 
           </button>
         </div>
 
-        {/* Slide Type Tag */}
         <div className="absolute top-4 left-4 z-20">
           <span className="px-2.5 py-1 rounded bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white/80">
             {activeSlide.slideType} · Slide {activeSlide.slideNumber}
@@ -317,7 +310,6 @@ export const PitchDeckViewer: React.FC<PitchDeckViewerProps> = ({ project }) => 
         </div>
       </div>
 
-      {/* Narrative Strategy Callout Box */}
       <div className="p-5 rounded-lg bg-white/[0.02] border border-white/[0.08] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
         <div>
           <span className="text-[11px] font-mono text-white/40 uppercase block mb-1">
@@ -345,7 +337,6 @@ export const PitchDeckViewer: React.FC<PitchDeckViewerProps> = ({ project }) => 
         </div>
       </div>
 
-      {/* Slide Thumbnail Navigation Tray */}
       <div className="space-y-2">
         <span className="text-xs font-mono text-white/40 uppercase block">SLIDE SEQUENCE TRAIL</span>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">

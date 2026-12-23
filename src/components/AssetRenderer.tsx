@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { VisualAsset } from '../types';
+import type React from 'react';
+import { useState } from 'react';
+import type { VisualAsset } from '../types';
 import { Maximize2 } from 'lucide-react';
 
 interface AssetRendererProps {
@@ -18,7 +19,6 @@ export const AssetRenderer: React.FC<AssetRendererProps> = ({
 }) => {
   const [imageError, setImageError] = useState(false);
 
-  // If a custom image was supplied and hasn't errored
   if (asset.customUrl && !imageError) {
     return (
       <div className={`relative overflow-hidden group bg-[#141311] ${className}`}>
@@ -45,7 +45,7 @@ export const AssetRenderer: React.FC<AssetRendererProps> = ({
     );
   }
 
-  // Pure SVG/CSS high-fidelity art-directed placeholder representation with Dirtverse tactile styling
+  // Fall back to an SVG placeholder when the image is missing or fails to load.
   return (
     <div
       className={`relative overflow-hidden group border border-[#262421] transition-all duration-300 hover:border-[#ede9e1]/40 ${className}`}
@@ -53,14 +53,11 @@ export const AssetRenderer: React.FC<AssetRendererProps> = ({
         backgroundColor: asset.secondaryColor || '#141311'
       }}
     >
-      {/* Visual Art Direction based on asset type */}
       {asset.type === 'brand-mark' && (
         <div className="w-full h-full min-h-[220px] flex flex-col items-center justify-center p-8 relative select-none">
-          {/* Subtle Archival Grid Lines */}
           <div className="absolute inset-0 opacity-15 pointer-events-none dirt-grid-bg" />
           
           <div className="relative z-10 flex flex-col items-center text-center">
-            {/* Geometric Mark Mockup */}
             <div
               className="w-20 h-20 md:w-24 md:h-24 flex items-center justify-center mb-6 shadow-2xl transition-transform duration-500 group-hover:scale-105 border border-[#ede9e1]/20"
               style={{
@@ -152,7 +149,6 @@ export const AssetRenderer: React.FC<AssetRendererProps> = ({
               {asset.sampleHeadline || 'Autonomous Clinical Triage at Scale'}
             </h4>
             
-            {/* Simulated Data Graphic */}
             <div className="pt-2 grid grid-cols-3 gap-2">
               <div className="p-2.5 rounded bg-white/[0.04] border border-white/[0.06]">
                 <div className="text-[10px] text-white/50 font-mono">GROWTH</div>
@@ -256,7 +252,6 @@ export const AssetRenderer: React.FC<AssetRendererProps> = ({
         </div>
       )}
 
-      {/* Asset Identifier Tag */}
       <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
         <span className="px-2 py-1 bg-black/80 backdrop-blur-md border border-white/15 rounded text-[10px] font-mono text-white/80">
           Slot: {asset.slotLabel}

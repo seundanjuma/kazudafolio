@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { Project, VisualAsset } from '../types';
+import type React from 'react';
+import { useState } from 'react';
+import type { Project, VisualAsset } from '../types';
 import { AssetRenderer } from './AssetRenderer';
-import { Layers, Palette, Type, Box, Smartphone, Check, Copy } from 'lucide-react';
+import { Layers, Palette, Type, Box, Check, Copy } from 'lucide-react';
 
 interface BrandSystemViewerProps {
   project: Project;
@@ -29,7 +30,6 @@ export const BrandSystemViewer: React.FC<BrandSystemViewerProps> = ({
 
   return (
     <div className="space-y-12">
-      {/* 1. Primary Identity Lockup & Core Asset */}
       <section className="space-y-4">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2">
@@ -50,7 +50,6 @@ export const BrandSystemViewer: React.FC<BrandSystemViewerProps> = ({
         </div>
       </section>
 
-      {/* 2. Color System & Design Tokens */}
       <section className="space-y-4">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2">
@@ -94,7 +93,6 @@ export const BrandSystemViewer: React.FC<BrandSystemViewerProps> = ({
         </div>
       </section>
 
-      {/* 3. Typography Specimen */}
       {project.typographySpecimen && (
         <section className="space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -134,7 +132,6 @@ export const BrandSystemViewer: React.FC<BrandSystemViewerProps> = ({
         </section>
       )}
 
-      {/* 4. Touchpoints & Collateral Gallery */}
       {project.assets.length > 1 && (
         <section className="space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">

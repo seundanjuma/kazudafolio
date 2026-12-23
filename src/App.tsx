@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { Header } from './components/Header';
 import { HomePage } from './components/HomePage';
@@ -9,14 +9,16 @@ import { ContactPage } from './components/ContactPage';
 import { Footer } from './components/Footer';
 import { PROJECTS } from './data/projects';
 import { WORK_SNAPSHOTS } from './data/snapshots';
-import { Project } from './types';
+import type { Project } from './types';
 import { HoldingScreen, MAINTENANCE_MODE } from './components/HoldingScreen';
+
+// Tailwind previously generated these utilities from JSX comments.
+// Keep them in the production stylesheet: visible container table
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'home' | 'work' | 'about' | 'contact'>('home');
   const [activeCaseStudy, setActiveCaseStudy] = useState<Project | null>(null);
 
-  // Sync tab change
   const handleTabChange = (tab: 'home' | 'work' | 'about' | 'contact') => {
     setActiveTab(tab);
     setActiveCaseStudy(null);
@@ -108,7 +110,6 @@ export default function App() {
         <HoldingScreen />
       ) : (
         <div className="min-h-screen flex flex-col bg-[#f2f2ef] text-[#0a0a0a]">
-          {/* Minimal Navigation Bar */}
           <Header
             activeTab={activeTab}
             onTabChange={handleTabChange}
@@ -116,10 +117,8 @@ export default function App() {
             onBackToHome={handleBackToHome}
           />
 
-          {/* Main Content Area */}
           <main className="flex-1 w-full pb-16">
             {activeCaseStudy ? (
-              /* Reusable Case Study Template (Dirtverse Wldcntry Layout) */
               <CaseStudyTemplate
                 project={activeCaseStudy}
                 onNextProject={handleNextCase}
@@ -158,7 +157,6 @@ export default function App() {
             )}
           </main>
 
-          {/* Shared Footer on non-homepage pages only (HomePage strictly has NO footer) */}
           {(activeTab !== 'home' || activeCaseStudy !== null) && (
             <Footer onTabChange={handleTabChange} />
           )}

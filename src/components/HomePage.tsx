@@ -1,6 +1,6 @@
-import React from 'react';
+import type React from 'react';
 import { AnimatedWorkWall } from './AnimatedWorkWall';
-import { WorkSnapshot, Project } from '../types';
+import type { WorkSnapshot, Project } from '../types';
 import { ArrowRight } from 'lucide-react';
 
 interface HomePageProps {
@@ -17,7 +17,6 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   return (
     <div className="space-y-6 md:space-y-8 pb-10">
-      {/* Prominent Hero Headline & Short Left-Aligned Introduction */}
       <section className="w-full px-3 sm:px-4 md:px-5 pt-3 md:pt-6 space-y-3 md:space-y-4">
         <h1 className="font-['Formula_Condensed','Barlow_Condensed',sans-serif] text-5xl sm:text-7xl md:text-8xl lg:text-[6.25rem] xl:text-[7.25rem] 2xl:text-[7.5rem] font-black normal-case tracking-[0em] text-[#0a0a0a] leading-[0.9] max-w-6xl lg:max-w-none">
           <span className="lg:whitespace-nowrap">Hi, I'm Stephen Oluwasanmi,</span>{' '}
@@ -39,7 +38,6 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* The Dense, Immersive Three-Column Work Wall Extending Close to Viewport Edges */}
       <section className="w-full px-2 sm:px-3 md:px-4">
         <AnimatedWorkWall
           snapshots={snapshots}
@@ -47,7 +45,6 @@ export const HomePage: React.FC<HomePageProps> = ({
         />
       </section>
       
-      {/* Absolute zero footer on homepage as explicitly instructed */}
     </div>
   );
 };

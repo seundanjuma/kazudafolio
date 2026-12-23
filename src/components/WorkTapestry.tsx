@@ -1,7 +1,7 @@
-import React from 'react';
-import { Project, ProjectCategory } from '../types';
+import type React from 'react';
+import type { Project, ProjectCategory } from '../types';
 import { AssetRenderer } from './AssetRenderer';
-import { ArrowUpRight, Presentation, Sparkles, SlidersHorizontal } from 'lucide-react';
+import { ArrowUpRight, Presentation } from 'lucide-react';
 
 interface WorkTapestryProps {
   projects: Project[];
@@ -16,14 +16,12 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
   onCategoryChange,
   onSelectProject
 }) => {
-  // Filtered projects
   const filteredProjects = projects.filter((p) => {
     if (activeCategory === 'brand-identity') return p.category === 'brand-identity';
     if (activeCategory === 'pitch-deck') return p.category === 'pitch-deck';
     return true;
   });
 
-  // Top flagship projects
   const packagehook = projects.find((p) => p.id === 'packagehook');
   const repay = projects.find((p) => p.id === 'repay');
   const aec = projects.find((p) => p.id === 'african-export-club');
@@ -33,7 +31,6 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
 
   return (
     <section className="space-y-12">
-      {/* Editorial Viewport Masthead: Work-first introduction */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/[0.08]">
         <div className="space-y-2 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-mono text-white/50 tracking-wider uppercase">
@@ -48,7 +45,6 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
           </h2>
         </div>
 
-        {/* Interactive Filter Controls: Clean segmented button tabs */}
         <div className="flex items-center gap-1 p-1 bg-white/[0.04] border border-white/10 rounded-lg shrink-0">
           <button
             onClick={() => onCategoryChange('all')}
@@ -83,17 +79,14 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
         </div>
       </div>
 
-      {/* If viewing All or Curated View, render the Art-Directed Varied Footprint Tapestry */}
       {activeCategory === 'all' ? (
         <div className="space-y-16">
-          {/* 1. Flagship Anchor: Packagehook (12-column Asymmetric Split) */}
           {packagehook && (
             <div
               onClick={() => onSelectProject(packagehook)}
               className="group cursor-pointer rounded-2xl border border-white/[0.08] hover:border-white/25 bg-[#0f1116] overflow-hidden transition-all duration-300"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                {/* Left Visual: Primary Brand Mark & Monogram (7 cols) */}
                 <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden">
                   <AssetRenderer
                     asset={packagehook.assets[0]}
@@ -107,7 +100,6 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
                   </div>
                 </div>
 
-                {/* Right Visual: Modular Packaging Collateral & Context (5 cols) */}
                 <div className="lg:col-span-5 flex flex-col justify-between p-8 md:p-10 bg-[#0e1014]">
                   <div>
                     <div className="flex items-center justify-between text-xs text-white/50 mb-3">
@@ -124,7 +116,6 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
                       {packagehook.briefSummary}
                     </p>
 
-                    {/* Secondary asset preview within container */}
                     {packagehook.assets[1] && (
                       <div className="mt-6 rounded-lg overflow-hidden border border-white/10">
                         <AssetRenderer
@@ -145,9 +136,7 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
             </div>
           )}
 
-          {/* 2. Asymmetric Duo: Repay (Fintech) + The Yard Fitness (Athletic Brutalism) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Repay (6 cols) */}
             {repay && (
               <div
                 onClick={() => onSelectProject(repay)}
@@ -189,7 +178,6 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
               </div>
             )}
 
-            {/* The Yard Fitness (6 cols) */}
             {theYard && (
               <div
                 onClick={() => onSelectProject(theYard)}
@@ -232,7 +220,6 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
             )}
           </div>
 
-          {/* 3. Featured Pitch Deck Spotlight Banner: Nexa Health ($18M Series A) */}
           {nexa && (
             <div
               onClick={() => onSelectProject(nexa)}
@@ -259,7 +246,6 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
                 </div>
               </div>
 
-              {/* 3 Sequential Slide Cards Showcase */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {nexa.slides?.slice(0, 3).map((slide, sIdx) => (
                   <div
@@ -294,9 +280,7 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
             </div>
           )}
 
-          {/* 4. Editorial Trio: African Export Club + Orbit Fleet + Ligada */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* African Export Club */}
             {aec && (
               <div
                 onClick={() => onSelectProject(aec)}
@@ -328,7 +312,6 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
               </div>
             )}
 
-            {/* Orbit Fleet (Pitch Deck) */}
             {orbit && (
               <div
                 onClick={() => onSelectProject(orbit)}
@@ -360,7 +343,6 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
               </div>
             )}
 
-            {/* Ligada (Brand Identity) */}
             {projects.find((p) => p.id === 'ligada') && (
               <div
                 onClick={() => onSelectProject(projects.find((p) => p.id === 'ligada')!)}
@@ -393,7 +375,6 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
             )}
           </div>
 
-          {/* 5. Additional Projects Mosaic Grid */}
           <div className="space-y-6">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
               <span className="text-xs font-mono uppercase tracking-wider text-white/50">
@@ -441,7 +422,6 @@ export const WorkTapestry: React.FC<WorkTapestryProps> = ({
           </div>
         </div>
       ) : (
-        /* If Category Filter is active (Brand Identity or Pitch Decks), render targeted grid */
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project) => (
             <div

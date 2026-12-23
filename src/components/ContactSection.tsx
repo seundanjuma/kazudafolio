@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import { Copy, Check, ArrowUpRight } from 'lucide-react';
 
 export const ContactSection: React.FC = () => {
@@ -27,7 +28,6 @@ export const ContactSection: React.FC = () => {
 
   return (
     <article className="space-y-16 max-w-5xl mx-auto py-6">
-      {/* Contact Header */}
       <section className="space-y-4 border-b border-[#262421] pb-10">
         <div className="font-mono text-xs text-[#c97a48] uppercase tracking-widest flex items-center gap-2">
           <span>+</span>
@@ -43,11 +43,8 @@ export const ContactSection: React.FC = () => {
         </p>
       </section>
 
-      {/* Archival Inquiry Split */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        {/* Direct Channel Ledger (5 cols) */}
         <div className="md:col-span-5 space-y-8 font-mono text-xs">
-          {/* Direct Email Box */}
           <div className="p-6 border border-[#262421] bg-[#12110f] space-y-4">
             <span className="text-[10px] text-[#6d6962] uppercase block">DIRECT ELECTRONIC MAIL</span>
             <div className="text-sm md:text-base text-[#ede9e1] break-all font-bold">
@@ -70,7 +67,6 @@ export const ContactSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Ledger coordinates */}
           <div className="p-6 border border-[#262421] bg-[#12110f] space-y-3 divide-y divide-[#262421]">
             <div className="pb-3 space-y-1">
               <span className="text-[10px] text-[#6d6962] uppercase block">TIMEZONE / AVAILABILITY</span>
@@ -82,7 +78,6 @@ export const ContactSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Network Coordinates */}
           <div className="space-y-2">
             <span className="text-[10px] text-[#6d6962] uppercase block">ARCHIVAL CHANNELS</span>
             <div className="space-y-1">
@@ -117,7 +112,6 @@ export const ContactSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Archival Inquiry Form (7 cols) */}
         <div className="md:col-span-7 p-8 border border-[#262421] bg-[#12110f] font-mono text-xs">
           {submitted ? (
             <div className="py-16 text-center space-y-4">

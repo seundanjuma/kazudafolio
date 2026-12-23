@@ -1,5 +1,4 @@
-import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import type React from 'react';
 
 interface AboutPageProps {
   onOpenContact: () => void;
@@ -8,7 +7,6 @@ interface AboutPageProps {
 export const AboutPage: React.FC<AboutPageProps> = ({ onOpenContact }) => {
   return (
     <article className="w-full px-3 sm:px-4 md:px-5 py-8 md:py-12 space-y-16 md:space-y-24">
-      {/* Editorial Profile Header */}
       <section className="space-y-6 border-b border-[rgba(10,10,10,0.08)] pb-10">
         <div className="font-['Inter'] text-xs uppercase tracking-widest font-semibold text-[rgba(10,10,10,0.5)]">
           Stephen Oluwasanmi · Profile & Practice
@@ -38,7 +36,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenContact }) => {
         </div>
       </section>
 
-      {/* Main Narrative & Philosophy */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div className="md:col-span-4 font-['Inter'] text-xs text-[rgba(10,10,10,0.5)] space-y-3">
           <div className="font-semibold uppercase text-[#0a0a0a] tracking-wider text-[11px]">
@@ -59,7 +56,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenContact }) => {
         </div>
       </section>
 
-      {/* Core Disciplines Breakdown */}
       <section className="border-t border-[rgba(10,10,10,0.08)] pt-12 space-y-8">
         <div className="font-['Inter'] text-xs uppercase tracking-wider font-semibold text-[rgba(10,10,10,0.5)]">
           Core Disciplines & Scope
@@ -104,7 +100,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenContact }) => {
         </div>
       </section>
 
-      {/* Collaboration Callout */}
       <section className="p-8 sm:p-12 rounded-[8px] border border-[rgba(10,10,10,0.08)] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-6 font-['Inter'] text-xs shadow-xs">
         <div className="space-y-1">
           <span className="text-[10px] uppercase font-semibold text-[rgba(10,10,10,0.45)]">COLLABORATION STATUS</span>

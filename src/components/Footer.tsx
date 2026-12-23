@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 interface FooterProps {
   onTabChange?: (tab: 'home' | 'work' | 'about' | 'contact') => void;
@@ -8,7 +8,6 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
   return (
     <footer className="w-full border-t border-[rgba(10,10,10,0.08)] bg-[#f2f2ef] pt-8 sm:pt-10 pb-12 sm:pb-14 font-['Inter'] text-xs text-[rgba(10,10,10,0.55)]">
       <div className="w-full px-3 sm:px-4 md:px-5 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8">
-        {/* Left: Direct Contact Information (Email & Phone as clean text links) */}
         <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2">
           <span className="font-medium text-[#0a0a0a]">Stephen Oluwasanmi</span>
           <span className="text-[rgba(10,10,10,0.25)] select-none">/</span>
@@ -27,7 +26,6 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
           </a>
         </div>
 
-        {/* Right: Clean Social Text Links & Colophon */}
         <div className="flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2 text-[11px] sm:text-xs">
           <a
             href="https://linkedin.com"
